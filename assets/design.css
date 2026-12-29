@@ -1,0 +1,69 @@
+/* Shared portfolio tokens and interaction rules. Project photographs keep their original colors. */
+@font-face {
+  font-family: 'Source Code Pro';
+  src: url('vendor/source-code-pro.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+}
+:root {
+  --hue: 85;
+  --bg: hsl(var(--hue) 13% 8%);
+  --panel: hsl(var(--hue) 13% 13%);
+  --panel-deep: hsl(var(--hue) 13% 10%);
+  --border: hsl(var(--hue) 13% 28%);
+  --ink: hsl(var(--hue) 23% 94%);
+  --muted: hsl(var(--hue) 12% 73%);
+  --accent: hsl(var(--hue) 88% 75%);
+  --accent-ink: hsl(var(--hue) 33% 9%);
+  --accent-hover: hsl(var(--hue) 88% 86%);
+  --shadow: hsl(var(--hue) 40% 4% / .72);
+  --mono: 'Source Code Pro', Consolas, 'Liberation Mono', monospace;
+}
+button, .button, .header-quick, .home-menu summary { white-space: nowrap; }
+.button .arrow, button .arrow { flex: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.portfolio-search-field:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skill-node:focus-visible path, .skill-node:focus-visible circle,
+.tool-node:focus-visible .node-halo { stroke: var(--ink); stroke-width: 3.5; }
+code, pre, kbd, samp, .mono { font-family: var(--mono); font-weight: 550; }
+code, pre, kbd, samp, .mono, .meta, .eyebrow, .file-id, .tag, .status,
+.band-inner, .result-count, .result-kind, .tool-frame-head, .tool-code,
+.tool-list-symbol, .skill-center .center-label, .hero-illustration-label, .case-facts dt {
+  font-variant-numeric: slashed-zero;
+}
+.meta, .eyebrow, .file-id, .tag, .status, figcaption, .result-count,
+.result-kind, .tool-frame-head, .tool-list-symbol, .skill-center .center-label,
+.hero-illustration-label, .case-facts dt, .form-hint, .form-status { font-weight: 550; }
+.button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+.text-highlight {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+.text-highlight::before {
+  content: '';
+  position: absolute;
+  inset: -.21em -.56em;
+  z-index: -1;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
+/* Each section already has a heading and breathing room; avoid double rules. */
+.hero.hero-profile, .chart-caption, .tool-section, .tool-frame-head,
+.archive-row.project-card, .gallery-figure, .gallery-figure figcaption { border: 0; }
+.chart-caption { padding-bottom: 0; }
+.tool-section { padding-top: 0; }
+.section { border-bottom: 0; }
+.section + .section { border-top: 1px solid color-mix(in srgb, var(--border) 65%, transparent); }
+.archive-row.project-card { box-shadow: 0 12px 32px -24px var(--shadow); }
+:is(.home-menu-panel, .portfolio-search-panel, .cv-qr-panel) { box-shadow: 0 18px 36px var(--shadow); }
+/* Progressive enhancement: the leading quote hangs when supported. */
+blockquote { margin-inline: clamp(1rem, 3vw, 2rem); }
+blockquote, blockquote p { hanging-punctuation: first allow-end; }
+blockquote .quote-open { display: inline-block; width: 0; text-indent: -.58em; }
+@media (max-width: 700px) {
+  .hero-profile-inner { min-height: min(100svh, 32rem); }
+  .actions { column-gap: 12px; }
+}
+@media print { .text-highlight::before { display: none; } }
